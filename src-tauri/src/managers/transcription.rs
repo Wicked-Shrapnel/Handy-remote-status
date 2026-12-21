@@ -731,9 +731,14 @@ impl TranscriptionManager {
     /// finds the server unreachable or busy, so nothing is started here.
     pub fn initiate_model_load(&self, raise_notice: bool) -> bool {
         if get_settings(&self.app_handle).remote_transcription_enabled {
+            // Tell the overlay the intended route immediately, before the
+            // background probe finishes. If the probe or request fails, the
+            // fallback path emits `local` and corrects this state.
+            self.emit_transcription_route("remote");
             self.probe_remote_server();
             return false;
         }
+        self.emit_transcription_route("local");
         self.initiate_local_model_load(raise_notice)
     }
 
