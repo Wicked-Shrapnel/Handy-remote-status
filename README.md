@@ -10,6 +10,24 @@
 >
 > Upstream Handy is local-only by design and will not add remote transcription, so please report issues with this feature [here](https://github.com/Hyroniem/handy-remote/issues), not upstream. Maintenance notes: [FORK.md](FORK.md).
 
+## Handy Remote Status features
+
+This fork adds a small amount of visibility and troubleshooting support for
+remote transcription:
+
+- **Server test button** — Models → Transcription Server includes a `Test`
+  button that checks the configured server address and API key using the same
+  transcription endpoint used for real recordings.
+- **Remote status indicator** — When the remote server is being used, the
+  recording pill keeps its normal dark appearance, changes the left pulsing
+  status dot to green, and shows a green server icon while transcription is
+  active.
+- **Local fallback indicator** — When the local model is being used, the pill
+  retains the normal pink status dot and local transcription spinner.
+- **Clear fallback routing** — If the remote request fails and fallback is
+  enabled, the overlay switches to the local indicator so it is clear that
+  the installed local model—such as Parakeet—is handling the transcription.
+
 [![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/WVBeWsNXK4)
 
 **A free, open source, and extensible speech-to-text application that works completely offline.**
