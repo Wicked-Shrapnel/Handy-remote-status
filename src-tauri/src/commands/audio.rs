@@ -217,7 +217,7 @@ pub async fn get_available_microphones() -> Result<Vec<AudioDevice>, String> {
         result.extend(
             devices
                 .into_iter()
-                .filter(|d| !d.is_monitor)
+                .filter(|d| !d.is_monitor && !is_software_input_node(&d.name))
                 .map(|d| AudioDevice {
                     index: d.id,
                     name: d.name,
@@ -229,6 +229,23 @@ pub async fn get_available_microphones() -> Result<Vec<AudioDevice>, String> {
     })
     .await
     .map_err(|e| format!("audio task join failed: {}", e))?
+}
+
+/// CPAL can expose PipeWire's internal processing nodes as input devices.
+/// They are not useful microphone choices and make the selector look like an
+/// exhaustive list of the PipeWire graph. Keep hardware and normal virtual
+/// sources, but hide the well-known converter/plugin nodes.
+fn is_software_input_node(name: &str) -> bool {
+    let name = name.to_ascii_lowercase();
+    [
+        "rate converter plugin",
+        "using libav/ffmpeg library",
+        "using samplerate library",
+        "using speex resampler",
+        "jack audio connection",
+    ]
+    .iter()
+    .any(|marker| name.contains(marker))
 }
 
 #[tauri::command]
