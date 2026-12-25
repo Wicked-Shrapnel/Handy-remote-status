@@ -28,6 +28,21 @@ remote transcription:
   enabled, the overlay switches to the local indicator so it is clear that
   the installed local model—such as Parakeet—is handling the transcription.
 
+## Microphone selection on Linux
+
+On PipeWire systems, Handy's microphone menu may show many low-level audio
+nodes, including entries such as **Rate Converter Plugin** and **JACK Audio
+Connection**. These are processing nodes, not physical microphones, so they
+should not be selected.
+
+- Leave **Microphone** set to **Default**. PipeWire's default source is used;
+  for a connected OpenRun Pro 2 headset, this can be the headset microphone
+  even when Handy does not display its friendly device name.
+- If recording is too quiet or does not trigger, raise Handy's input volume
+  to roughly **50–80%** and check the system input volume.
+- Use the refresh control beside the microphone menu after connecting or
+  reconnecting a Bluetooth headset.
+
 [![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/WVBeWsNXK4)
 
 **A free, open source, and extensible speech-to-text application that works completely offline.**
